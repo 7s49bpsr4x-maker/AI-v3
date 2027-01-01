@@ -1,0 +1,36 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مرسم</title>
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="مرسم">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.png">
+<style>:root{color-scheme:light;--bg:#fbfcfd;--side:#eef2f5;--panel:#fff;--ink:#17232e;--soft:#647686;--line:#dbe3e9;--accent:#0f6e6a;--on:#fff;--me:#e2f0ee}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#131b21;--side:#0f161b;--panel:#1c262e;--ink:#e7eef2;--soft:#93a5b2;--line:#2b3942;--accent:#5cc4bb;--on:#08211f;--me:#1f3b3a}}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.7 -apple-system,"SF Arabic",sans-serif;display:flex;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,select,input,textarea{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px}
+.go{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:600}
+aside{width:270px;background:var(--side);border-inline-end:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px}
+#chats{flex:1;overflow:auto}#chats button{border-color:transparent;background:transparent;text-align:start}#chats .sel{background:var(--panel);border-color:var(--line)}
+main{flex:1;display:flex;flex-direction:column;min-width:0}header{display:flex;gap:8px;padding:10px 16px;border-bottom:1px solid var(--line)}header select{min-width:0;max-width:100%}
+#log{flex:1;overflow:auto;padding:24px 16px}
+.m{max-width:760px;margin:0 auto 22px;overflow-wrap:anywhere;white-space:pre-wrap}
+.user{background:var(--me);padding:10px 18px;border-radius:20px;width:fit-content;margin-inline-end:max(0px,calc(50% - 380px))}
+.empty{text-align:center;color:var(--soft);margin-top:18vh;font-size:22px}
+pre{direction:ltr;text-align:left;overflow:auto;background:var(--side);border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.5 ui-monospace,monospace}
+code{background:var(--side);border-radius:5px;padding:1px 5px;font-size:.9em}
+.copy{display:block;min-height:32px;padding:2px 10px;font-size:13px;color:var(--soft);background:transparent;margin-top:6px}
+.m img{max-width:260px;display:block;border-radius:12px}
+footer{display:flex;gap:8px;align-items:flex-end;width:min(784px,calc(100% - 24px));margin:0 auto 12px;padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:24px}
+footer button{border-radius:18px}textarea#text{flex:1;resize:none;min-width:0;border:0;max-height:180px}
+#chips{padding:0 16px 6px;text-align:center}
+dialog{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:20px;padding:20px;width:min(620px,94vw);max-height:85%}dialog::backdrop{background:#0007}
+dialog input,dialog textarea,dialog select{width:100%;margin-bottom:10px;direction:ltr}dialog button{margin:3px}
+:focus-visible{outline:2px solid var(--accent)}#menu{display:none}
+@media(max-width:700px){#menu{display:block}aside{display:none}aside.open{display:flex;position:fixed;inset:0 0 0 auto;z-index:2;padding-top:calc(12px + env(safe-area-inset-top))}}
+</style></head><body>
+<aside id="side"><button class="go" id="new">محادثة جديدة</button><div id="chats" style="flex:1"></div><button id="cfg">الإعدادات</button></aside>
+<main><header><button id="menu" aria-label="المحادثات">☰</button><select id="prov" aria-label="المزوّد"></select><button id="prompts">قوالب</button></header>
+<div id="log"></div><div id="chips"></div>
+<footer><button id="attach" aria-label="إرفاق ملف">＋</button><input type="file" id="file" multiple hidden><textarea id="text" rows="2" dir="auto" placeholder="اكتب رسالتك"></textarea><button class="go" id="send">إرسال</button></footer></main>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script></body></html>
